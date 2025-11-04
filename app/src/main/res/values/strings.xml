@@ -1,0 +1,11 @@
+<resources>
+    <!-- other existing strings here -->
+
+    <string-array name="filter_options">
+        <item>Title</item>
+        <item>Year</item>
+        <item>Director</item>
+        <item>Genre</item>
+        <item>Actor</item>
+    </string-array>
+</resources>
