@@ -1,4 +1,7 @@
 package com.example.movieapp.fragments
 
-class QuizFragment {
+import androidx.fragment.app.Fragment
+import com.example.movieapp.R
+
+class QuizFragment : Fragment(R.layout.fragment_quiz)  {
 }

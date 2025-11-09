@@ -4,21 +4,25 @@
 
     <fragment
         android:id="@+id/searchFragment"
-        android:name="com.example.movieapp.fragments.SearchFragment"
+        android:name="com.example.movieapp.fragments.SearchScreen.SearchFragment"
         android:label="Search" />
 
+    <!-- Watchlist screen -->
     <fragment
         android:id="@+id/watchlistsFragment"
-        android:name="com.example.app.ui.fragments.WatchlistFragment"
+        android:name= "com.example.movieapp.fragments.WatchListFragment"
         android:label="Watchlists" />
 
+    <!-- Quiz screen -->
     <fragment
         android:id="@+id/quizFragment"
-        android:name="com.example.app.ui.quiz.QuizFragment"
+        android:name="com.example.movieapp.fragments.QuizFragment"
         android:label="Quiz" />
 
+    <!-- Recommendation screen -->
     <fragment
         android:id="@+id/recommendationFragment"
-        android:name="com.example.app.ui.recommend.RecommendationFragment"
+        android:name="com.example.movieapp.fragments.RecommendationFragment"
         android:label="Recommendations" />
+
 </navigation>

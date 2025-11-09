@@ -8,4 +8,8 @@
         <item>Genre</item>
         <item>Actor</item>
     </string-array>
+
+
+    <string name="app_name">MovieApp</string>
+
 </resources>

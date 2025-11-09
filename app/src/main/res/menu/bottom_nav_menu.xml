@@ -1,18 +1,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
+    <!--<item
         android:id="@+id/searchFragment"
         android:title="Search"
-        android:icon="..."/>
+        android:icon="@drawable/ic_search"/>
     <item
         android:id="@+id/watchlistsFragment"
         android:title="Watchlists"
-        android:icon=""/>
+        android:icon="@drawable/ic_watchlist"/>
     <item
         android:id="@+id/quizFragment"
         android:title="Quiz"
-        android:icon=""/>
+        android:icon="@drawable/ic_quiz"/>
     <item
         android:id="@+id/recommendationFragment"
         android:title="Recommend"
-        android:icon=""/>
+        android:icon="@drawable/ic_star"/>-->
 </menu>

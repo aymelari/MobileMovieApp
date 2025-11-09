@@ -7,7 +7,7 @@
 
     <!-- Search bar -->
     <EditText
-        android:id="..."
+        android:id="@+id/searchEditText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Search movies..."
@@ -16,21 +16,21 @@
 
     <!-- Filter spinner -->
     <Spinner
-        android:id="..."
+        android:id="@+id/filterSpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:entries="@array/filter_options" />
 
     <!-- Search button -->
     <Button
-        android:id="..."
+        android:id="@+id/searchButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Search" />
 
     <!-- RecyclerView for movie results -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="..."
+        android:id="@+id/recyclerViewMovies"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
