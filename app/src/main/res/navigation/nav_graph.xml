@@ -10,19 +10,50 @@
     <!-- Watchlist screen -->
     <fragment
         android:id="@+id/watchlistsFragment"
-        android:name= "com.example.movieapp.fragments.WatchListFragment"
+        android:name= "com.example.movieapp.fragments.WatchlistFragment.WatchListFragment"
         android:label="Watchlists" />
 
     <!-- Quiz screen -->
-    <fragment
-        android:id="@+id/quizFragment"
-        android:name="com.example.movieapp.fragments.QuizFragment"
-        android:label="Quiz" />
 
     <!-- Recommendation screen -->
     <fragment
         android:id="@+id/recommendationFragment"
         android:name="com.example.movieapp.fragments.RecommendationFragment"
         android:label="Recommendations" />
+    <fragment
+        android:id="@+id/detailsFragment"
+        android:name="com.example.movieapp.fragments.DetailsFragment"
+        android:label="Details" />
+    <fragment
+        android:id="@+id/watchlistDetailsFragment"
+        android:name="com.example.movieapp.fragments.WatchlistFragment.WatchlistDetailFragment"
+        android:label="Watchlist Details">
+
+        <argument
+            android:name="watchlistId"
+            app:argType="integer" />
+    </fragment>
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.movieapp.QuizFragment.QuizFragment"/>
+
+    <fragment
+        android:id="@+id/quizDetailsFragment"
+        android:name="com.example.movieapp.QuizFragment.QuizDetailsFragment">
+        <argument android:name="quizId" app:argType="integer"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizPlayFragment"
+        android:name="com.example.movieapp.QuizFragment.QuizPlayFragment">
+        <argument android:name="quizId" app:argType="integer"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/createQuizFragment"
+        android:name="com.example.movieapp.QuizFragment.CreateQuizFragment"
+        android:label="Create Quiz" />
+
+
 
 </navigation>
