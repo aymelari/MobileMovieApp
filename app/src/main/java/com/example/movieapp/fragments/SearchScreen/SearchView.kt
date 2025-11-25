@@ -17,11 +17,25 @@ class SearchView : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = RetrofitInstance.api.searchMovies(
-                    apiKey = "YOUR_API_KEY",
+                    apiKey = "d848f20117d0a24be7970f3e3c25c3ff",
                     query = query
                 )
+
                 if (response.isSuccessful) {
-                    _movies.value = response.body()?.results ?: emptyList()
+                    val movieList = response.body()?.results ?: emptyList()
+
+                    // Fetch director for each movie
+                    val updatedList = movieList.map { movie ->
+                        try {
+                            val creditsResponse = RetrofitInstance.api.getMovieCredits(movie.id, "d848f20117d0a24be7970f3e3c25c3ff")
+                            val director = creditsResponse.body()?.crew?.find { it.job == "Director" }?.name ?: "-"
+                            movie.copy(director = director)
+                        } catch (e: Exception) {
+                            movie.copy(director = "-")
+                        }
+                    }
+
+                    _movies.value = updatedList
                 } else {
                     _movies.value = emptyList()
                 }
