@@ -16,7 +16,7 @@ class MovieApp : Application() {
             AppDatabase::class.java,
             "movie_database"
 
-        ).fallbackToDestructiveMigration() // 💥 wipes and rebuilds DB when version changes
+        ).fallbackToDestructiveMigration() // wipes and rebuilds DB when version changes
             .build()
     }
 }
