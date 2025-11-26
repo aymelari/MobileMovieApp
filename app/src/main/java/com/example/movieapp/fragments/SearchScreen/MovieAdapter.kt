@@ -1,3 +1,4 @@
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,12 +9,18 @@ import com.bumptech.glide.Glide
 import com.example.movieapp.R
 import com.example.movieapp.model.Movie
 
-class MovieAdapter(private var movies: List<Movie>,
-                   private val onItemClick: (Movie) -> Unit,
-                   private val onItemLongClick: (Movie) -> Unit) :
-    RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
+class MovieAdapter(
+    private var movies: List<Movie>,
+    private val onItemClick: (Movie) -> Unit,
+    private val onItemLongClick: (Movie) -> Unit
+) : RecyclerView.Adapter<MovieAdapter.MovieViewHolder>() {
+
+    companion object {
+        private const val TAG = "MovieAdapter"
+    }
 
     fun updateMovies(newMovies: List<Movie>) {
+        Log.d(TAG, "updateMovies called. oldSize=${movies.size}, newSize=${newMovies.size}")
         movies = newMovies
         notifyDataSetChanged()
     }
@@ -26,6 +33,7 @@ class MovieAdapter(private var movies: List<Movie>,
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
+        Log.d(TAG, "onCreateViewHolder called")
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_movie, parent, false)
         return MovieViewHolder(view)
@@ -33,30 +41,35 @@ class MovieAdapter(private var movies: List<Movie>,
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
         val movie = movies[position]
+        Log.d(TAG, "onBindViewHolder position=$position, id=${movie.id}, title=${movie.title}")
 
         // 🖼️ Load poster
+        val posterUrl = "https://image.tmdb.org/t/p/w500${movie.poster_path}"
+        Log.d(TAG, "Loading poster URL: $posterUrl")
         Glide.with(holder.itemView)
-            .load("https://image.tmdb.org/t/p/w500${movie.poster_path}")
+            .load(posterUrl)
             .into(holder.poster)
 
         // 🎬 Set other text fields
-        holder.title.text = movie.title
+        holder.title.text = movie.title ?: "-"
         holder.releaseDate.text = "Release: ${movie.release_date ?: "-"}"
-
-        // TMDB’s movie search doesn’t give director name directly
-        // so we leave it blank or placeholder
         holder.director.text = "Director: ${movie.director ?: "-"}"
 
         holder.itemView.setOnClickListener {
+            Log.d(TAG, "Item clicked at position=$position")
             onItemClick(movie)
         }
 
-        // ✅ Long click → add to watchlist
         holder.itemView.setOnLongClickListener {
+            Log.d(TAG, "Item long-clicked at position=$position")
             onItemLongClick(movie)
             true
         }
     }
 
-    override fun getItemCount(): Int = movies.size
+    override fun getItemCount(): Int {
+        val size = movies.size
+        Log.d(TAG, "getItemCount = $size")
+        return size
+    }
 }
