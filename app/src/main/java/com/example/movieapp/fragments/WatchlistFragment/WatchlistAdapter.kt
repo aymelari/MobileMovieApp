@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.movieapp.R
@@ -23,19 +24,30 @@ class WatchlistAdapter(
         val txtName: TextView = view.findViewById(R.id.textWatchlistName)
         val editName: EditText = view.findViewById(R.id.editWatchlistName)
         val btnEdit: Button = view.findViewById(R.id.btnEditName)
+        val iconSetCurrent: ImageView = view.findViewById(R.id.iconSetCurrent)
+
 
         init {
-            // ⭐ Clicking item = set current watchlist
+
+            // CLICK ITEM → OPEN DETAILS
             view.setOnClickListener {
-                onSetCurrent(watchlists[bindingAdapterPosition])
+                val pos = absoluteAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    onItemClick(watchlists[pos])
+                }
             }
 
-            // ✏ Edit name button
-            btnEdit.setOnClickListener {
-                enterEditMode()
+            // CLICK STAR → SET CURRENT WATCHLIST
+            iconSetCurrent.setOnClickListener {
+                val pos = absoluteAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    onSetCurrent(watchlists[pos])
+                }
             }
 
-            // Save name on ENTER key
+            // rename button (same as before)
+            btnEdit.setOnClickListener { enterEditMode() }
+
             editName.setOnEditorActionListener { _, _, _ ->
                 exitEditMode()
                 true

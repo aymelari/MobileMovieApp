@@ -20,13 +20,21 @@ class WatchListFragment : Fragment(R.layout.fragment_watchlist) {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: WatchlistAdapter
     private lateinit var btnAdd: Button
+    private lateinit var btnFavorites: Button
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         recyclerView = view.findViewById(R.id.recyclerViewWatchlists)
         btnAdd = view.findViewById(R.id.btnAddWatchlist)
+        btnFavorites = view.findViewById(R.id.btnFavorites)
 
+        // NAVIGATE TO FAVORITES SCREEN
+        btnFavorites.setOnClickListener {
+            findNavController().navigate(R.id.favoritesFragment)
+        }
+
+        // SETUP ADAPTER FOR WATCHLISTS
         adapter = WatchlistAdapter(
             watchlists = emptyList(),
 
@@ -35,8 +43,7 @@ class WatchListFragment : Fragment(R.layout.fragment_watchlist) {
                 findNavController().navigate(R.id.watchlistDetailsFragment, bundle)
             },
 
-
-                    onSetCurrent = { selected ->
+            onSetCurrent = { selected ->
                 CoroutineScope(Dispatchers.IO).launch {
                     val dao = MovieApp.database.watchlistDao()
                     dao.clearCurrent()
@@ -57,6 +64,7 @@ class WatchListFragment : Fragment(R.layout.fragment_watchlist) {
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         recyclerView.adapter = adapter
 
+        // ADD NEW WATCHLIST
         btnAdd.setOnClickListener {
             CoroutineScope(Dispatchers.IO).launch {
                 val dao = MovieApp.database.watchlistDao()
@@ -72,6 +80,7 @@ class WatchListFragment : Fragment(R.layout.fragment_watchlist) {
             }
         }
 
+        // Load list initially
         loadWatchlists()
     }
 

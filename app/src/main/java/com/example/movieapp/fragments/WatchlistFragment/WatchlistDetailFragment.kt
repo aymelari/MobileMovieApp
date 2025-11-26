@@ -8,7 +8,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.movieapp.MovieApp
 import com.example.movieapp.R
-import com.example.movieapp.model.WatchlistMovieEntity
+import com.example.movieapp.RetrofitInstance
+import com.example.movieapp.model.WatchlistDisplayModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -31,16 +32,16 @@ class WatchlistDetailFragment : Fragment(R.layout.fragment_watchlist_details) {
             movies = emptyList(),
 
             // DELETE MOVIE
-            onDelete = { movie ->
+            onDelete = { movieId ->
                 CoroutineScope(Dispatchers.IO).launch {
-                    MovieApp.database.watchlistMovieDao().deleteMovie(movie.id)
+                    MovieApp.database.watchlistMovieDao().deleteMovie(movieId, watchlistId)
                     loadMovies()
                 }
             },
 
             // OPEN DETAILS
-            onClick = { movie ->
-                val bundle = Bundle().apply { putInt("movieId", movie.movieId) }
+            onClick = { movieId ->
+                val bundle = Bundle().apply { putInt("movieId", movieId) }
                 findNavController().navigate(R.id.detailsFragment, bundle)
             }
         )
@@ -53,10 +54,41 @@ class WatchlistDetailFragment : Fragment(R.layout.fragment_watchlist_details) {
 
     private fun loadMovies() {
         CoroutineScope(Dispatchers.IO).launch {
-            val movies = MovieApp.database.watchlistMovieDao().getMovies(watchlistId)
-            withContext(Dispatchers.Main) {
-                adapter.updateData(movies)
+
+            try {
+                // Get list of movieIds for this watchlist
+                val movieIds = MovieApp.database.watchlistMovieDao().getMovieIds(watchlistId)
+
+                // Fetch movie details using Bearer Token (no apiKey needed)
+                val movieResults = movieIds.mapNotNull { id ->
+                    try {
+                        val response = RetrofitInstance.api.getMovieDetails(id)
+
+                        if (response.isSuccessful) {
+                            response.body()?.let { apiMovie ->
+                                WatchlistDisplayModel(
+                                    movieId = id,
+                                    title = apiMovie.title ?: "-",
+                                    posterPath = apiMovie.poster_path
+                                )
+                            }
+                        } else null
+                    } catch (e: Exception) {
+                        null // API fail → skip this movie
+                    }
+                }
+
+                withContext(Dispatchers.Main) {
+                    adapter.updateData(movieResults)
+                }
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                withContext(Dispatchers.Main) {
+                    adapter.updateData(emptyList())
+                }
             }
         }
     }
+
 }

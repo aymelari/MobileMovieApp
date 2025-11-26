@@ -31,4 +31,12 @@
         android:layout_height="wrap_content"
         android:text="Save"
         android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/iconSetCurrent"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_star"
+        android:padding="4dp"
+        android:layout_alignParentEnd="true"/>
 </LinearLayout>

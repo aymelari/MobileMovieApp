@@ -8,12 +8,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.movieapp.R
-import com.example.movieapp.model.WatchlistMovieEntity
+import com.example.movieapp.model.WatchlistDisplayModel
 
 class WatchlistMoviesAdapter(
-    private var movies: List<WatchlistMovieEntity>,
-    private val onDelete: (WatchlistMovieEntity) -> Unit,
-    private val onClick: (WatchlistMovieEntity) -> Unit
+    private var movies: List<WatchlistDisplayModel>,
+    private val onDelete: (Int) -> Unit,
+    private val onClick: (Int) -> Unit
 ) : RecyclerView.Adapter<WatchlistMoviesAdapter.ViewHolder>() {
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -23,10 +23,14 @@ class WatchlistMoviesAdapter(
 
         init {
             view.setOnClickListener {
-                onClick(movies[bindingAdapterPosition])
+                if (adapterPosition != RecyclerView.NO_POSITION) {
+                    onClick(movies[adapterPosition].movieId)
+                }
             }
             delete.setOnClickListener {
-                onDelete(movies[bindingAdapterPosition])
+                if (adapterPosition != RecyclerView.NO_POSITION) {
+                    onDelete(movies[adapterPosition].movieId)
+                }
             }
         }
     }
@@ -48,7 +52,7 @@ class WatchlistMoviesAdapter(
 
     override fun getItemCount() = movies.size
 
-    fun updateData(newList: List<WatchlistMovieEntity>) {
+    fun updateData(newList: List<WatchlistDisplayModel>) {
         movies = newList
         notifyDataSetChanged()
     }
