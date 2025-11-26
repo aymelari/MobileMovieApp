@@ -7,8 +7,12 @@ import androidx.room.PrimaryKey
 data class MovieEntity(
     @PrimaryKey val id: Int,
     val title: String?,
-    val releaseDate: String?,     // FIX
-    val overview: String?,
-    val posterPath: String?,      // FIX
-    val director: String?
+    val releaseDate: String?,
+    /*val overview: String?,*/
+    val posterPath: String?,
+    val director: String?,
+
+    val isFavorite: Boolean = false,
+    val inWatchlist: Boolean = false,
+    val rating: Float = 0f
 )

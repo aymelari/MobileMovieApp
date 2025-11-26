@@ -1,5 +1,6 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     app:startDestination="@id/searchFragment">
 
     <fragment
@@ -13,13 +14,14 @@
         android:name= "com.example.movieapp.fragments.WatchlistFragment.WatchListFragment"
         android:label="Watchlists" />
 
+    <action
+        android:id="@+id/action_watchlist_to_favorites"
+        app:destination="@id/favoritesFragment" />
     <!-- Quiz screen -->
 
     <!-- Recommendation screen -->
-    <fragment
-        android:id="@+id/recommendationFragment"
-        android:name="com.example.movieapp.fragments.RecommendationFragment"
-        android:label="Recommendations" />
+
+
     <fragment
         android:id="@+id/detailsFragment"
         android:name="com.example.movieapp.fragments.DetailsFragment"
@@ -33,27 +35,71 @@
             android:name="watchlistId"
             app:argType="integer" />
     </fragment>
+
     <fragment
         android:id="@+id/quizFragment"
-        android:name="com.example.movieapp.QuizFragment.QuizFragment"/>
+        android:name="com.example.movieapp.fragments.quiz.QuizFragment"
+        android:label="Quiz List"
+        tools:layout="@layout/fragment_quiz_list">
 
-    <fragment
-        android:id="@+id/quizDetailsFragment"
-        android:name="com.example.movieapp.QuizFragment.QuizDetailsFragment">
-        <argument android:name="quizId" app:argType="integer"/>
-    </fragment>
+        <action
+            android:id="@+id/action_quizFragment_to_createQuizFragment"
+            app:destination="@id/createQuizFragment" />
 
-    <fragment
-        android:id="@+id/quizPlayFragment"
-        android:name="com.example.movieapp.QuizFragment.QuizPlayFragment">
-        <argument android:name="quizId" app:argType="integer"/>
+        <action
+            android:id="@+id/action_quizFragment_to_quizPlayFragment"
+            app:destination="@id/quizPlayFragment" />
+
     </fragment>
 
     <fragment
         android:id="@+id/createQuizFragment"
-        android:name="com.example.movieapp.QuizFragment.CreateQuizFragment"
-        android:label="Create Quiz" />
+        android:name="com.example.movieapp.fragments.quiz.CreateQuizFragment"
+        android:label="Create Quiz"
+        tools:layout="@layout/fragment_create_quiz">
+
+        <action
+            android:id="@+id/action_createQuizFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizPlayFragment"
+        android:name="com.example.movieapp.fragments.quiz.QuizPlayFragment"
+        android:label="Play Quiz"
+        tools:layout="@layout/fragment_quiz_play">
+
+        <argument
+            android:name="quizId"
+            app:argType="integer" />
+    </fragment>
 
 
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.movieapp.fragments.WatchlistFragment.FavoritesFragment"
+        android:label="Favorites"
+        tools:layout="@layout/fragment_favorites">
+
+        <action
+            android:id="@+id/action_favorites_to_details"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/recommendationFragment"
+        android:name="com.example.movieapp.fragments.recommendationScreen.RecommendationFragment"
+        android:label="Recommendations"
+        tools:layout="@layout/fragment_recommendation" >
+
+        <!-- Allow clicking a recommended movie to open its details -->
+        <action
+            android:id="@+id/action_recommendationsFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_watchListFragment_to_recommendationsFragment"
+        app:destination="@id/recommendationFragment" />
 
 </navigation>

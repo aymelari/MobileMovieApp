@@ -11,7 +11,8 @@ interface WatchlistDao {
     suspend fun getAllWatchlists(): List<WatchlistEntity>
 
     @Insert
-    suspend fun insertWatchlist(watchlist: WatchlistEntity)
+    suspend fun insertWatchlist(w: WatchlistEntity): Long
+
 
     @Query("UPDATE watchlists SET isCurrent = 0")
     suspend fun clearCurrent()

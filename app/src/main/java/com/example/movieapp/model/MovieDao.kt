@@ -8,6 +8,7 @@ interface MovieDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMovie(movie: MovieEntity)
 
+
     @Query("SELECT * FROM movies WHERE inWatchlist = 1")
     suspend fun getWatchlist(): List<MovieEntity>
 
@@ -25,6 +26,12 @@ interface MovieDao {
 
     @Query("SELECT * FROM movies WHERE id = :movieId LIMIT 1")
     suspend fun getMovieById(movieId: Int): MovieEntity?
+
+    @Query("SELECT * FROM movies WHERE isFavorite = 1")
+    suspend fun getFavoriteMovies(): List<MovieEntity>
+
+    @Query("SELECT id FROM movies WHERE isFavorite = 1")
+    suspend fun getFavoriteMovieIds(): List<Int>
 
 }
 

@@ -6,9 +6,15 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "watchlist_movies")
 data class WatchlistMovieEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+
     val watchlistId: Int,
     val movieId: Int,
-    val title: String,
-    val posterPath: String?
+
+    val title: String?,
+    val posterPath: String?,
+
+    val release_date: String?
+
 )

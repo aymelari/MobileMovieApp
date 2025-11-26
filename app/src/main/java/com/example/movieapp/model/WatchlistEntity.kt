@@ -6,5 +6,6 @@ import androidx.room.PrimaryKey
 data class WatchlistEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     var name: String,
-    var isCurrent: Boolean
+    var isCurrent: Boolean = false
+
 )
