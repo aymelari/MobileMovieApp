@@ -41,7 +41,7 @@ The application includes a personalized recommendations screen that displays mov
 MovieApp is built using a modular architecture based on the MVVM (Model - View - ViewModel) pattern, combined with a Repository layer. This structure ensures separation of concerns, improves maintainability, and makes the app easier to extend. The application integrates multiple data sources, including the TMDB API and the local Room Database, and exposes data to the UI using LiveData and ViewModels.
 
 <div align="center">
-  <img src="screenshots/ss6.png" width="250"/>
+  <img src="screenshots/ss6.png" width="350"/>
 </div>
 
 ## 1. Architecture Layers
@@ -88,10 +88,22 @@ Remote data is retrieved using Retrofit. API responses are mapped into model cla
 - The quiz generator may also produce repeated questions when the chosen watchlist contains only a small number of movies. Because the algorithm relies on random selection without excluding previous answers, duplicates can occur, especially in short quizzes.
 
 # Each Member's Contribution
+
+<div align="center">
+  <img src="screenshots/ss7.png" width="450"/>
+</div>
+
+<div align="center">
+  <img src="screenshots/ss8.png" width="450"/>
+</div>
+
 ## Aysu
 I contributed primarily to the creation and management of the watchlist system, database setup, and initial project structure. My work included implementing WatchlistFragment, WatchlistMoviesAdapter, WatchlistDao, and setting up entities such as WatchlistEntity and WatchlistMovieEntity. I also handled the Retrofit configuration, TMDB API models, manifest updates, and various UI layouts. One feature I am most proud of is the watchlist management functionality, which allows users to create lists, add and remove movies, and persist everything using Room. Ensuring smooth RecyclerView updates and correct database operations took careful design and testing. A significant challenge was debugging entity relationships and foreign keys, especially when items were not updating or displaying correctly. My partner helped by identifying mismatched IDs and validating queries, which made solving these issues faster. I was surprised by how strict Android is about performing database operations off the main thread and how easily the app can crash without proper coroutine usage. I estimate my contribution to be around 50%.
 
 ## Narmin
+My main contributions to the project focused on implementing the quiz system, improving the search functionality, and building several UI components. I worked extensively on files such as QuizDetailsFragment, QuizPlayFragment, QuizViewModel, and their related layouts. I also updated the search logic in SearchViewModel and enhanced the movie detail page in MovieDetailsFragment to support recommendations and additional information. One feature I am particularly proud of is the complete quiz module. It retrieves movies from a selected watchlist and generates dynamic questions. Building this system from scratch required coordinating navigation, database access, randomization logic, and UI updates. One challenge I faced was managing Room database interactions, especially when quiz data did not update correctly. My partner helped clarify issues related to DAOs and database threading, which made debugging easier. The most surprising thing I learned about Android development was how essential architecture patterns like MVVM are for maintaining clean code. I estimate my contribution to be around 50% of the project.
+
+
 
 
 
