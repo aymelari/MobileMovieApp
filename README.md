@@ -104,7 +104,9 @@ I contributed primarily to the creation and management of the watchlist system, 
 My main contributions to the project focused on implementing the quiz system, improving the search functionality, and building several UI components. I worked extensively on files such as QuizDetailsFragment, QuizPlayFragment, QuizViewModel, and their related layouts. I also updated the search logic in SearchViewModel and enhanced the movie detail page in MovieDetailsFragment to support recommendations and additional information. One feature I am particularly proud of is the complete quiz module. It retrieves movies from a selected watchlist and generates dynamic questions. Building this system from scratch required coordinating navigation, database access, randomization logic, and UI updates. One challenge I faced was managing Room database interactions, especially when quiz data did not update correctly. My partner helped clarify issues related to DAOs and database threading, which made debugging easier. The most surprising thing I learned about Android development was how essential architecture patterns like MVVM are for maintaining clean code. I estimate my contribution to be around 50% of the project.
 
 
-
+<div align="center">
+  <img src="screenshots/mobile_video.mp4" width="450"/>
+</div>
 
 
 
