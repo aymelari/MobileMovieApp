@@ -12,7 +12,6 @@
         android:layout_height="wrap_content"
         android:hint="Quiz Name"
         android:padding="12dp"
-        android:background="@drawable/edittext_bg"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
